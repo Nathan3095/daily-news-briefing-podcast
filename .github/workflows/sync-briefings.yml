@@ -2,6 +2,9 @@ name: Sync Daily News Briefings
 
 on:
   schedule:
+    # 8:00 AM Australia/Melbourne year-round (AEDT UTC+11 and AEST UTC+10)
+    - cron: "0 21 * * *"
+    - cron: "0 22 * * *"
     # ~9:25 AM Australia/Melbourne year-round (AEDT UTC+11 and AEST UTC+10)
     - cron: "25 22 * * *"
     - cron: "25 23 * * *"
