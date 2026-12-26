@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Daily Morning News Briefing</title>
+    <link>https://nathan3095.github.io/daily-news-briefing-podcast/</link>
+    <description>Concise daily briefing covering business, politics, tech, world affairs, and Australian sport.</description>
+    <language>en-GB</language>
+    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +1100</lastBuildDate>
+    <atom:link href="https://nathan3095.github.io/daily-news-briefing-podcast/rss.xml" rel="self" type="application/rss+xml" />
+    <itunes:author>Nathan Donohue</itunes:author>
+    <itunes:summary>Concise daily briefing covering business, politics, tech, world affairs, and Australian sport.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner>
+      <itunes:name>Nathan Donohue</itunes:name>
+      <itunes:email>ndonohue95@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://nathan3095.github.io/daily-news-briefing-podcast/cover.png" />
+    <itunes:category text="News">
+      <itunes:category text="Daily News" />
+    </itunes:category>
+    <image>
+      <url>https://nathan3095.github.io/daily-news-briefing-podcast/cover.png</url>
+      <title>Daily Morning News Briefing</title>
+      <link>https://nathan3095.github.io/daily-news-briefing-podcast/</link>
+    </image>
+    <item>
+      <title>Daily Morning News Briefing — 27 December 2026</title>
+      <description>Morning news briefing for Sunday, 27 December 2026 covering business, politics, tech, world affairs, and Australian sport.</description>
+      <guid isPermaLink="false">daily-news-briefing-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +1100</pubDate>
+      <enclosure url="https://nathan3095.github.io/daily-news-briefing-podcast/episodes/morning_news_briefing_2026_12_27.mp3" length="4656045" type="audio/mpeg" />
+      <itunes:author>Nathan Donohue</itunes:author>
+      <itunes:duration>04:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Daily Morning News Briefing — 26 December 2026</title>
+      <description>Morning news briefing for Saturday, 26 December 2026 covering business, politics, tech, world affairs, and Australian sport.</description>
+      <guid isPermaLink="false">daily-news-briefing-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +1100</pubDate>
+      <enclosure url="https://nathan3095.github.io/daily-news-briefing-podcast/episodes/morning_news_briefing_2026_12_26.mp3" length="5496237" type="audio/mpeg" />
+      <itunes:author>Nathan Donohue</itunes:author>
+      <itunes:duration>05:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Daily Morning News Briefing — 20 December 2026</title>
+      <description>Morning news briefing for Sunday, 20 December 2026 covering business, politics, tech, world affairs, and Australian sport.</description>
+      <guid isPermaLink="false">daily-news-briefing-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +1100</pubDate>
+      <enclosure url="https://nathan3095.github.io/daily-news-briefing-podcast/episodes/morning_news_briefing_2026_12_20.mp3" length="6536493" type="audio/mpeg" />
+      <itunes:author>Nathan Donohue</itunes:author>
+      <itunes:duration>06:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>
