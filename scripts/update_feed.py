@@ -122,7 +122,6 @@ def sync_via_gdown(folder_id: str, episodes_dir: Path) -> int:
                 output=tmp_dir,
                 quiet=False,
                 use_cookies=False,
-                remaining_ok=True,
             )
         except Exception as exc:
             msg = (
