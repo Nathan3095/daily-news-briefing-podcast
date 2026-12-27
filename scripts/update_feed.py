@@ -185,7 +185,7 @@ def collect_episodes(episodes_dir: Path) -> list[dict]:
         if not match:
             continue
         year, month, day = (int(match.group(1)), int(match.group(2)), int(match.group(3)))
-        pub_dt = datetime(year, month, day, 9, 0, 0, tzinfo=MELBOURNE_TZ)
+        pub_dt = datetime(year, month, day, 7, 0, 0, tzinfo=MELBOURNE_TZ)
         audio = MP3(path)
         items.append(
             {
