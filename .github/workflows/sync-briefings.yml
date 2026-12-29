@@ -11,6 +11,8 @@ on:
     - cron: "30 22 * * *"
     - cron: "30 23 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [news-briefing-uploaded, sync-briefings]
 
 permissions:
   contents: write
