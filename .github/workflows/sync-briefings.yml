@@ -11,6 +11,11 @@ on:
     - cron: "30 22 * * *"
     - cron: "30 23 * * *"
   workflow_dispatch:
+    inputs:
+      force_notify:
+        description: "Force ping WebSub/Spotify hubs even if no new episodes were added"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [news-briefing-uploaded, sync-briefings]
 
@@ -44,6 +49,7 @@ jobs:
         run: python scripts/update_feed.py
 
       - name: Commit and push changes if any
+        id: commit_step
         run: |
           if [ -n "$(git status --porcelain episodes/ rss.xml)" ]; then
             git config user.name "github-actions[bot]"
@@ -51,6 +57,15 @@ jobs:
             git add episodes/ rss.xml
             git commit -m "Sync daily morning news briefings"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No new episodes or rss.xml changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Notify Spotify & WebSub hubs
+        if: steps.commit_step.outputs.pushed == 'true' || github.event.inputs.force_notify == 'true'
+        run: |
+          echo "Waiting 35 seconds for GitHub Pages deployment to complete..."
+          sleep 35
+          python scripts/update_feed.py --notify-only

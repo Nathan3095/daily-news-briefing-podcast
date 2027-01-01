@@ -7,6 +7,8 @@
     <language>en-GB</language>
     <lastBuildDate>Sat, 02 Jan 2027 07:00:00 +1100</lastBuildDate>
     <atom:link href="https://nathan3095.github.io/daily-news-briefing-podcast/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+    <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub" />
     <itunes:author>Nathan Donohue</itunes:author>
     <itunes:summary>Concise daily briefing covering business, politics, tech, world affairs, and Australian sport.</itunes:summary>
     <itunes:type>episodic</itunes:type>

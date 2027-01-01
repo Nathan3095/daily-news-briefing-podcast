@@ -222,6 +222,16 @@ def build_rss_tree(episodes: list[dict], base_url: str) -> ET.ElementTree:
         f"{{{ATOM_NS}}}link",
         {"href": feed_url, "rel": "self", "type": "application/rss+xml"},
     )
+    ET.SubElement(
+        channel,
+        f"{{{ATOM_NS}}}link",
+        {"href": "https://pubsubhubbub.appspot.com/", "rel": "hub"},
+    )
+    ET.SubElement(
+        channel,
+        f"{{{ATOM_NS}}}link",
+        {"href": "https://pubsubhubbub.superfeedr.com/", "rel": "hub"},
+    )
 
     ET.SubElement(channel, f"{{{ITUNES_NS}}}author").text = PODCAST_AUTHOR
     ET.SubElement(channel, f"{{{ITUNES_NS}}}summary").text = PODCAST_DESCRIPTION
@@ -307,7 +317,52 @@ def write_rss_atomically(tree: ET.ElementTree, rss_path: Path, expected_count: i
         raise
 
 
+def notify_websub_hubs(base_url: str | None = None) -> None:
+    """Send publish notification to WebSub hubs and podcast indexes so Spotify, Apple, and other directories refresh immediately."""
+    import urllib.parse
+    import urllib.request
+
+    if not base_url:
+        base_url = build_base_url()
+    feed_url = f"{base_url}/rss.xml"
+
+    hubs = [
+        "https://pubsubhubbub.appspot.com/",
+        "https://pubsubhubbub.superfeedr.com/",
+    ]
+    data = urllib.parse.urlencode({
+        "hub.mode": "publish",
+        "hub.url": feed_url,
+    }).encode("utf-8")
+
+    headers = {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "DailyNewsBriefingPodcast/1.0",
+    }
+
+    print(f"Notifying WebSub hubs for {feed_url}...")
+    for hub in hubs:
+        try:
+            req = urllib.request.Request(hub, data=data, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                print(f"✓ WebSub ping sent to {hub} (HTTP {resp.status})")
+        except Exception as exc:
+            print(f"⚠ WebSub ping to {hub} note: {exc}", file=sys.stderr)
+
+    try:
+        pi_url = f"https://api.podcastindex.org/api/1.0/hub/pubnotify?url={urllib.parse.quote(feed_url, safe='')}"
+        req = urllib.request.Request(pi_url, headers={"User-Agent": "DailyNewsBriefingPodcast/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            print(f"✓ PodcastIndex ping sent (HTTP {resp.status})")
+    except Exception as exc:
+        print(f"⚠ PodcastIndex ping note: {exc}", file=sys.stderr)
+
+
 def main() -> int:
+    if "--notify-only" in sys.argv:
+        notify_websub_hubs()
+        return 0
+
     root = repo_root()
     episodes_dir = root / "episodes"
     rss_path = root / "rss.xml"
